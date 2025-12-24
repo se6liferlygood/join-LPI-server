@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>join LPI server</title>
+    <script>
+        joinLink = () => {
+            let input = document.getElementById('jobID')
+            let a = document.getElementById("link")
+            let jobID = input.value;
+            if(jobID.substring(jobID.length-4)=="_LPI") {
+                jobID = jobID.substring(0,jobID.length-4);
+            }
+            let link = "roblox://experiences/start?placeId=391104146&gameInstanceId="+jobID;
+            a.setAttribute("href",link);
+            a.innerHTML = link;
+            input.value = "";
+        }
+    </script>
+</head>
+<body>
+    <p style="margin: 0 0 5px 0;">paste in the full jobID then press generate join link</p>
+    <input type="text" id="jobID">
+    <button onclick="joinLink()">generate join link</button><br>
+    <a href="" id="link"></a>
+</body>
+</html>
